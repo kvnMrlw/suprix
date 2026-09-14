@@ -3,6 +3,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth import authenticate
 from django.contrib.auth import login as log
 from django.http import HttpResponse
+from django.contrib.auth import logout
 
 def register(request):
     if request.method == 'GET':
@@ -42,3 +43,8 @@ def login(request):
             return HttpResponse('Login realizado com sucesso!') 
         else:
             return HttpResponse('Usuario ou senha incorreto!')  
+
+
+def logout_view(request):
+    logout(request)
+    redirect('login')
