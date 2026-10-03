@@ -4,6 +4,8 @@ from django.contrib.auth import authenticate
 from django.contrib.auth import login as log
 from django.http import HttpResponse
 from django.contrib.auth import logout
+from django.contrib.auth.decorators import login_required
+
 
 def register(request):
     if request.method == 'GET':
@@ -40,7 +42,7 @@ def login(request):
 
         if user:
             log(request, user)
-            return HttpResponse('Login realizado com sucesso!') 
+            return redirect('/auth/plataforma')
         else:
             return HttpResponse('Usuario ou senha incorreto!')  
 
@@ -48,3 +50,10 @@ def login(request):
 def logout_view(request):
     logout(request)
     redirect('login')
+
+    return redirect('login')
+
+
+@login_required
+def plataforma(request):
+    return render(request, "plataforma.html")
