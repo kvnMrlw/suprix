@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar produto</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#">sair</a> /
+            <span>Suprix</span>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Cadastrar Produto</h1>
+
+        <form action="{% url 'cadastro'%}" method="POST"> {% csrf_token %}
+
+            <label for="name">Nome</label><br>
+            <input type="text" placeholder="Ex: camisa preta M" name="name" id="name" required>
+                <br>
+            <label for="sku">SKU</label><br>
+            <input type="text" placeholder="Ex: CAM-001" name="sku" id="sku" required>
+                <br>
+            <label for="cost_price">Preço de custo (R$)</label><br>
+            <input type="number" placeholder="0,00" name="cost_price" id="cost_price" required>
+                <br>
+            <label for="sale_price">Preço de venda (R$)</label><br>
+            <input type="number" placeholder="0,00" name="sale_price" id="sale_price" required>
+                <br>
+            <label for="min_stock">Estoque mínimo</label><br>
+            <input type="number" id="min_stock" name="min_stock" value="0" min="0">
+                <br>
+            <input type="checkbox" id="is_active" name="is_active" checked>
+            <label for="is_active">Produto ativo</label><br>
+                <br>
+            <input type="submit" value="Enviar">
+        </form>
+    </main>
+</body>
+</html>
