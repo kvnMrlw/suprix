@@ -42,7 +42,7 @@ def login(request):
 
         if user:
             log(request, user)
-            return redirect('/auth/plataforma')
+            return redirect('/products/cadastro')
         else:
             return HttpResponse('Usuario ou senha incorreto!')  
 
@@ -53,7 +53,3 @@ def logout_view(request):
 
     return redirect('login')
 
-
-@login_required
-def plataforma(request):
-    return render(request, "plataforma.html")
