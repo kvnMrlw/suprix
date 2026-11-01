@@ -37,9 +37,14 @@
     
         <main>
     
-            <h2>Olá, {{ user }}</h1>
+            <h2>Olá, {{ user }}</h2>
             
-
+            <div class="estoque">
+                <div class="valor-Estoque">
+                    <p>valor total em estoque</p>
+                    <h4>R$</h4>
+                </div>
+            </div>
 
         </main>
 
@@ -52,6 +57,7 @@
         body{
             background-color: black;
             color: white;
+            font-family: Arial, sans-serif;
         }
 
         .logo-suprix{
@@ -84,9 +90,31 @@
 
         main{
             flex: 1;
+            padding: 10px;
         }
 
+        .estoque{
+            box-sizing: border-box;
+            width: min(100%, 320px);
+            min-height: 150px;
+            margin-top: 24px;
+            padding: 22px;
+            border: 1px solid #444;
+            border-radius: 16px;
+            background-color: #1c1c1c;
+            box-shadow: 0 4px 14px rgb(0 0 0 / 30%);
+        }
 
+        .valor-Estoque p{
+            margin: 0 0 18px;
+            color: #b8b8b8;
+            font-size: 14px;
+        }
+
+        .valor-Estoque h4{
+            margin: 0;
+            font-size: 28px;
+        }
     </style>
 
 </body>
