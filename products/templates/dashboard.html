@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<body>
+
+    <div class="layout">
+        
+        <header>
+    
+            <nav class="navbar">
+        
+                <img src="{% static 'img/logo-suprix.png' %}" alt="logo-suprix" class="img logo-suprix">
+              
+            </nav>
+        
+            <aside class="sidebar">
+                <div class="lateral">
+                    <a href="#">Dashboard</a>
+                        <br>
+                    <a href="{% url 'cadastro' %}">Cadastrar</a>
+                        <br>
+                    <a href="#">Estoque</a>
+                        <br>
+                    <a href="#">Movimentações</a>
+                        <br>
+                    <a href="#">Perfil</a>
+                
+                </div>
+            </aside>
+    
+        </header>
+    
+        <main>
+    
+            <h2>Olá, {{ user }}</h1>
+            
+
+
+        </main>
+
+    </div>
+
+    
+
+
+    <style>
+        body{
+            background-color: black;
+            color: white;
+        }
+
+        .logo-suprix{
+            width: 150px;
+        }
+
+        .lateral{
+        display: flex;
+        flex-direction: column;
+        gap: 5px; 
+        padding: 10px;
+        
+        }
+
+        .lateral a{
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .layout{
+            display: flex;
+            gap: 24px;
+        }
+
+        .sidebar{
+            width: 200px;
+            flex-shrink: 0;
+        }
+
+        main{
+            flex: 1;
+        }
+
+
+    </style>
+
+</body>
+</html>

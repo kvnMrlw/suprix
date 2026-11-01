@@ -4,7 +4,7 @@ from django.contrib.auth import authenticate
 from django.contrib.auth import login as log
 from django.http import HttpResponse
 from django.contrib.auth import logout
-from django.contrib.auth.decorators import login_required
+
 
 
 def register(request):
@@ -42,7 +42,7 @@ def login(request):
 
         if user:
             log(request, user)
-            return redirect('/products/cadastro')
+            return redirect('dasboard')
         else:
             return HttpResponse('Usuario ou senha incorreto!')  
 

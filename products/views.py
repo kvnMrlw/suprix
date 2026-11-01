@@ -4,6 +4,7 @@ from .models import Produto
 from django.http import HttpResponse
 
 
+
 @login_required
 def cadastro(request):
     if request.method == "GET":
@@ -22,5 +23,11 @@ def cadastro(request):
         )
 
         produto.save()
+  
+        return redirect('dashboard')
 
-        return redirect()
+
+@login_required
+def dashboard(request):
+    user = request.user
+    return render(request, 'dashboard.html', {"user": user })
