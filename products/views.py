@@ -19,6 +19,7 @@ def cadastro(request):
         sale_price = request.POST.get('sale_price'),
         min_stock = request.POST.get('min_stock'),
         is_active = request.POST.get('is_active') == 'on',
+        criado_por = request.user
 
         )
 
@@ -31,3 +32,8 @@ def cadastro(request):
 def dashboard(request):
     user = request.user
     return render(request, 'dashboard.html', {"user": user })
+
+
+login_required
+def estoque(request):
+    pass
