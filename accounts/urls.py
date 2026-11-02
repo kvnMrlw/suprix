@@ -6,7 +6,7 @@ from django.contrib.auth.views import PasswordResetView, PasswordResetDoneView, 
 urlpatterns = [
    path('register/', views.register, name='register'),
    path('login/', views.login, name='login'),
-   path('logaut/', views.logout_view, name='logaut'),
+   path('logout/', views.logout_view, name='logout'),
    
 
    path('password_reset/', PasswordResetView.as_view(
