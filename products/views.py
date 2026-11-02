@@ -26,7 +26,7 @@ def cadastro(request):
 
         produto.save()
   
-        return redirect('dashboard')
+        return redirect('estoque')
 
 
 @login_required
