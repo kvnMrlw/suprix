@@ -53,6 +53,7 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'core.urls'
+LOGIN_URL = 'login'
 
 AUTHENTICATION_BACKENDS = [
     'accounts.backends.EmailBackend',

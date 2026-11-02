@@ -1,0 +1,71 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque</title>
+    
+    <link rel="stylesheet" href="{% static 'css/global.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+</head>
+<body>
+    <div class="layout">
+        
+        <header>
+    
+            <nav class="navbar">
+        
+                <img src="{% static 'img/logo-suprix.png' %}" alt="logo-suprix" class="img logo-suprix">
+              
+            </nav>
+        
+            <aside class="sidebar">
+                <div class="lateral">
+                    <a href="{% url 'dashboard' %}">Dashboard</a>
+                        <br>
+                    <a href="{% url 'cadastro' %}">Cadastrar</a>
+                        <br>
+                    <a href="#">Estoque</a>
+                        <br>
+                    <a href="#">Movimentações</a>
+                        <br>
+                    <a href="#">Perfil</a>
+                
+                </div>
+            </aside>
+    
+        </header>
+
+        <main>
+            <h1>Estoque</h1>
+
+              <table class="table tabela-estoque">
+
+            <thead>
+                <tr>
+                    <th scope="col">Produto</th>
+                    <th scope="col">SKU</th>
+                    <th scope="col">Preço de custo</th>
+                    <th scope="col">Preço</th>
+                    <th scope="col">Quantidade</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for p in produto %}  
+                <tr>
+                    <td>{{ p.name }}</td>
+                    <td>{{ p.sku }}</td>
+                    <td>R$ {{ p.cost_price|floatformat:2 }}</td>
+                    <td>R$ {{ p.sale_price|floatformat:2 }}</td>
+                    <td>{{ p.amount }}</td>
+                </tr>
+            {%endfor%}
+            </tbody>
+
+        </table>
+        </main>
+    </div>
+</body>
+</html>

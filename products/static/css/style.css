@@ -1,0 +1,130 @@
+        body{
+            background-color: black;
+            color: white;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .logo-suprix{
+            width: 150px;
+        }
+
+        .lateral{
+        display: flex;
+        flex-direction: column;
+        gap: 5px; 
+        padding: 10px;
+        
+        }
+
+        .lateral a{
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .layout{
+            display: flex;
+            gap: 24px;
+        }
+
+        .sidebar{
+            width: 200px;
+            flex-shrink: 0;
+        }
+
+        main{
+            flex: 1;
+            padding: 10px;
+        }
+
+        .estoque{
+            box-sizing: border-box;
+            width: min(100%, 320px);
+            min-height: 150px;
+            margin-top: 24px;
+            padding: 22px;
+            border: 1px solid #444;
+            border-radius: 16px;
+            background-color: #1c1c1c;
+            box-shadow: 0 4px 14px rgb(0 0 0 / 30%);
+        }
+
+        .valor-Estoque p{
+            margin: 0 0 18px;
+            color: #b8b8b8;
+            font-size: 14px;
+        }
+
+        .valor-Estoque h4{
+            margin: 0;
+            font-size: 28px;
+        }
+
+
+        
+.table {
+    width: 100%;
+    margin: 20px 0 32px;
+    border: 0;
+    border-spacing: 0;
+    border-collapse: collapse;
+    color: #ededed;
+    background: #191919;
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 32%);
+    overflow: hidden;
+}
+
+.table th,
+.table td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid #303030;
+}
+
+.table thead th {
+    color: #b7f486;
+    background: #242820;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.tabela-estoque thead th:first-child {
+    border-top-left-radius: 14px;
+}
+
+.tabela-estoque thead th:last-child {
+    width: 180px;
+    border-top-right-radius: 14px;
+}
+
+.table tbody tr {
+    transition: background-color 160ms ease;
+}
+
+.table tbody tr:nth-child(even) {
+    background: #1e1e1e;
+}
+
+.table tbody tr:hover {
+    background: #292f24;
+}
+
+.table tbody td:last-child {
+    color: #d8f5be;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+@media (max-width: 600px) {
+    .table th,
+    .table td {
+        padding: 12px;
+    }
+}

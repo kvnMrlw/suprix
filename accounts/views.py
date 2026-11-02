@@ -42,7 +42,7 @@ def login(request):
 
         if user:
             log(request, user)
-            return redirect('dasboard')
+            return redirect('dashboard')
         else:
             return HttpResponse('Usuario ou senha incorreto!')  
 

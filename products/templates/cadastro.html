@@ -1,9 +1,11 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastrar produto</title>
+    <link rel="stylesheet" href="{% static 'css/global.css' %}">
 </head>
 <body>
     <header>
@@ -25,10 +27,13 @@
             <input type="text" placeholder="Ex: CAM-001" name="sku" id="sku" required>
                 <br>
             <label for="cost_price">Preço de custo (R$)</label><br>
-            <input type="number" placeholder="0,00" name="cost_price" id="cost_price" required>
+            <input type="number" placeholder="0,00" step="0.01" name="cost_price" id="cost_price" required>
                 <br>
             <label for="sale_price">Preço de venda (R$)</label><br>
-            <input type="number" placeholder="0,00" name="sale_price" id="sale_price" required>
+            <input type="number" placeholder="0,00" step="0.01" name="sale_price" id="sale_price" required>
+                <br>
+            <label for="amount">Quantidade</label><br>
+            <input type="number" placeholder="0" name="amount" id="amount" required>
                 <br>
             <label for="min_stock">Estoque mínimo</label><br>
             <input type="number" id="min_stock" name="min_stock" value="0" min="0">

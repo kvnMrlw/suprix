@@ -6,6 +6,7 @@ class Produto(models.Model):
     sku = models.CharField(max_length=50)
     cost_price = models.DecimalField(max_digits=10, decimal_places=2)
     sale_price = models.DecimalField(max_digits=10, decimal_places=2)
+    amount = models.IntegerField(default=0)
     min_stock = models.PositiveIntegerField(default=True)
     is_active = models.BooleanField(default=True)
     criado_por = models.ForeignKey(User, on_delete=models.SET_NULL, null= True, blank=True)

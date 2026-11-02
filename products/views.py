@@ -17,6 +17,7 @@ def cadastro(request):
         sku = request.POST.get('sku'),
         cost_price = request.POST.get('cost_price'),
         sale_price = request.POST.get('sale_price'),
+        amount = request.POST.get('amount'),
         min_stock = request.POST.get('min_stock'),
         is_active = request.POST.get('is_active') == 'on',
         criado_por = request.user
@@ -34,6 +35,12 @@ def dashboard(request):
     return render(request, 'dashboard.html', {"user": user })
 
 
-login_required
+@login_required
 def estoque(request):
-    pass
+    produto = Produto.objects.filter(criado_por = request.user)
+    return render(request, 'estoque.html', {'produto': produto})
+
+
+@login_required
+def perfil(request):
+    return render(request, 'perfil.html')

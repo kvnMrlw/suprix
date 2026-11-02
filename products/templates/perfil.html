@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil</title>
+
+    <link rel="stylesheet" href="{% static 'css/global.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+     <div class="layout">
+        
+        <header>
+    
+            <nav class="navbar">
+        
+                <img src="{% static 'img/logo-suprix.png' %}" alt="logo-suprix" class="img logo-suprix">
+              
+            </nav>
+        
+            <aside class="sidebar">
+                <div class="lateral">
+                    <a href="{% url 'dashboard' %}">Dashboard</a>
+                        <br>
+                    <a href="{% url 'cadastro' %}">Cadastrar</a>
+                        <br>
+                    <a href="#">Estoque</a>
+                        <br>
+                    <a href="#">Movimentações</a>
+                        <br>
+                    <a href="#">Perfil</a>
+                
+                </div>
+            </aside>
+    
+        </header>
+
+        <main>
+            <h1>Perfil</h1>
+        </main>
+</body>
+</html>
