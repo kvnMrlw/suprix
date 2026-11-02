@@ -26,7 +26,7 @@ def register(request):
 
         user = User.objects.create_user(username=name, email=email, password=password)
 
-        return HttpResponse('Cadastro reaalizado com sucesso!')
+        return redirect('login')
         
 
     
