@@ -32,7 +32,15 @@ def cadastro(request):
 @login_required
 def dashboard(request):
     user = request.user
-    return render(request, 'dashboard.html', {"user": user })
+    produtos = Produto.objects.filter(criado_por = request.user).values_list('cost_price', flat=True)
+
+    price_product = 0
+    for p in produtos:
+        price_product += p
+
+    return render(request, 'dashboard.html', {"user": user, 'price_product': price_product })
+
+    
 
 
 @login_required
