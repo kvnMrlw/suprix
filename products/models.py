@@ -12,4 +12,12 @@ class Produto(models.Model):
     criado_por = models.ForeignKey(User, on_delete=models.SET_NULL, null= True, blank=True)
 
     def __str__(self):
-        return f'{self.sku} - {self.name}'
+        return f'sku:{self.sku} name:{self.name}'
+
+    @property
+    def lucro_unitario(self):
+        lucro = self.sale_price - self.cost_price
+
+        return(lucro / self.sale_price) * 100
+
+    

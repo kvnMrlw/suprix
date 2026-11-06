@@ -38,7 +38,13 @@ def dashboard(request):
     for p in produtos:
         price_product += p
 
-    return render(request, 'dashboard.html', {"user": user, 'price_product': price_product })
+
+    def maior_lucro():
+        return max(Produto.objects.all(), key=lambda p: p.lucro_unitario)
+    
+    maior = maior_lucro()
+
+    return render(request, 'dashboard.html', {"user": user, 'price_product': price_product, "maior": maior })
 
     
 
@@ -52,3 +58,6 @@ def estoque(request):
 @login_required
 def perfil(request):
     return render(request, 'perfil.html')
+
+
+    

@@ -49,9 +49,21 @@
                 </div>
             </div>
 
+             <div class="estoque">
+                <div class="valor-Estoque">
+                    <p>Produto com maior margem de lucro<p>
+                    <h5>{{maior}}</h4>
+                    <p>margem de lucro:</p>
+                    <h5>{{maior.lucro_unitario|floatformat:2}}%</h5>
+                    </div>
+                </div>
+                
+                
             <div class="container">
                 <a href="{% url 'logout' %}">sair</a>
             </div>
+                <br>
+           
 
         </main>
 
