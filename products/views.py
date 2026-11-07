@@ -32,10 +32,17 @@ def cadastro(request):
 @login_required
 def dashboard(request):
     user = request.user
-    produtos = Produto.objects.filter(criado_por = request.user).values_list('cost_price', flat=True)
+    preco_custo = Produto.objects.filter(criado_por = request.user).values_list('cost_price', flat=True)
+    produtos = Produto.objects.filter(criado_por = request.user)
+
+    cont = 0
+
+    for i in produtos:
+        if i.min_stock >= i.amount:
+            cont += 1
 
     price_product = 0
-    for p in produtos:
+    for p in preco_custo:
         price_product += p
 
 
@@ -44,7 +51,7 @@ def dashboard(request):
     
     maior = maior_lucro()
 
-    return render(request, 'dashboard.html', {"user": user, 'price_product': price_product, "maior": maior })
+    return render(request, 'dashboard.html', {"user": user, 'price_product': price_product, "maior": maior, "cont": cont})
 
     
 
