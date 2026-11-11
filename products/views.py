@@ -1,7 +1,8 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from .models import Produto
 from django.http import HttpResponse
+from django.views.decorators.http import require_POST
 
 
 
@@ -58,13 +59,26 @@ def dashboard(request):
 
 @login_required
 def estoque(request):
-    produto = Produto.objects.filter(criado_por = request.user)
-    return render(request, 'estoque.html', {'produto': produto})
+    produtos = Produto.objects.filter(criado_por = request.user)
+
+    cont = 0
+
+    for p in produtos:
+        cont += 1
+    
+
+    return render(request, 'estoque.html', {'produto': produtos, 'cont': cont})
 
 
 @login_required
 def perfil(request):
     return render(request, 'perfil.html')
 
+
+@login_required
+@require_POST
+def excluir(request, id):
+    Produto.objects.filter(criado_por=request.user, id=id).delete()
+    return redirect('estoque')
 
     

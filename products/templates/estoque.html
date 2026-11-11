@@ -49,6 +49,7 @@
                     <th scope="col">Preço de custo</th>
                     <th scope="col">Preço</th>
                     <th scope="col">Quantidade</th>
+                    <th scope="col">Excluir</th>
                 </tr>
             </thead>
 
@@ -60,6 +61,12 @@
                     <td>R$ {{ p.cost_price|floatformat:2 }}</td>
                     <td>R$ {{ p.sale_price|floatformat:2 }}</td>
                     <td>{{ p.amount }}</td>
+                    <td class="coluna-acoes">
+                        <form method="post" action="{% url 'excluir' p.id %}">
+                            {% csrf_token %}
+                            <button class="botao-excluir" type="submit">Excluir</button>
+                        </form>
+                    </td>
                 </tr>
             {%endfor%}
             </tbody>
