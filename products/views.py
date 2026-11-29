@@ -41,16 +41,18 @@ def dashboard(request):
     for i in produtos:
         if i.min_stock >= i.amount:
             cont += 1
-
-    price_product = 0
-    for p in preco_custo:
-        price_product += p
+    # fazer esse fix para corrigir o valor total do estoque
+    def valor_estoque():
+        price_product = 0
+        for p in preco_custo:
+            price_product += p
 
 
     def maior_lucro():
         return max(Produto.objects.all(), key=lambda p: p.lucro_unitario)
     
     maior = maior_lucro()
+    price_product = valor_estoque()
 
     return render(request, 'dashboard.html', {"user": user, 'price_product': price_product, "maior": maior, "cont": cont})
 
