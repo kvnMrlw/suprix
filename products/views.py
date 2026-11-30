@@ -33,19 +33,24 @@ def cadastro(request):
 @login_required
 def dashboard(request):
     user = request.user
-    preco_custo = Produto.objects.filter(criado_por = request.user).values_list('cost_price', flat=True)
     produtos = Produto.objects.filter(criado_por = request.user)
 
     cont = 0
 
     for i in produtos:
-        if i.min_stock >= i.amount:
+        if i.amount < i.min_stock:
             cont += 1
-    # fazer esse fix para corrigir o valor total do estoque
+            
+
     def valor_estoque():
-        price_product = 0
-        for p in preco_custo:
-            price_product += p
+        # faz um laço de repetição que multiplica a quantidade de um produto especifico pelo preço
+        total = 0
+
+        for i in produtos:
+            total += i.cost_price * i.amount
+
+        return total
+    
 
 
     def maior_lucro():
